@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargar Mascotas</title>
+    <link rel="stylesheet" href="/views/Estilos/Administrador/cargarmascotas.css">
+</head>
+<body>
+    
+        <nav class="navbarra">
+        <div class="logo">
+            Refugio Conectado
+        </div>
+        <ul class="menu">
+            <li><a href="/views/Administrador/Administrador.html">Inicio</a></li>
+            <li><a href="/views/Administrador/cargarmascotas.html">Mascotas</a></li>
+            <li><a href="/views/Administrador/solicitudes.html">Solicitudes</a></li>
+            <li><a href="#">Voluntarios</a></li>
+            <li><a href="#">Donaciones Totales</a></li>
+            <li><a href="/views/login.html">Cerrar Sesión</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content">
+<h2 class="titulo"> Cargar Mascota</h2>
+
+<form class="formulario">
+
+    <div class="campo">
+        <label>Foto de la mascota</label>
+        <input type="file" accept="image/*">
+    </div>
+
+    <div class="campo">
+        <label>Nombre</label>
+        <input type="text" placeholder="Nombre de la mascota">
+    </div>
+
+    <div class="campo">
+        <label>Tipo</label>
+        <input list="tipo" placeholder="Seleccione">
+        <datalist id="tipo">
+            <option value="Perro">
+            <option value="Gato">
+            <option value="Conejo">
+            <option value="Otro">
+        </datalist>
+    </div>
+
+    <div class="campo">
+        <label>Tamaño</label>
+        <input list="tamaño" placeholder="Seleccione">
+        <datalist id="tamaño">
+            <option value="Pequeño">
+            <option value="Mediano">
+            <option value="Grande">
+        </datalist>
+    </div>
+
+    <div class="campo">
+        <label>Edad Aproximada</label>
+        <input type="number" placeholder="Edad">
+    </div>
+
+    <div class="campo">
+        <label>Nivel de Energía</label>
+        <input list="energia" placeholder="Seleccione">
+        <datalist id="energia">
+            <option value="Bajo">
+            <option value="Medio">
+            <option value="Alto">
+        </datalist>
+    </div>
+
+    <div class="campo">
+        <label>Estado</label>
+        <input list="estado" placeholder="Seleccione">
+        <datalist id="estado">
+            <option value="Disponible">
+            <option value="En tratamiento">
+            <option value="Adoptado">
+        </datalist>
+    </div>
+
+    <div class="campo descripcion">
+        <label>Descripción</label>
+        <textarea placeholder="Descripción de la mascota"></textarea>
+    </div>
+
+
+    <button type="submit" class="btnGuardar"> 
+        <a href="/views/Administrador/Administrador.html" class="btnGuardar">
+            Guardar Mascota
+        </a>
+    </button>
+
+</form>
+
+</div>
+</div>
+
+</body>
+</html>

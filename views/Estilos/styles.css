@@ -1,0 +1,65 @@
+body {
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(90deg,#6c2a2f,#b85a53);
+            font-family: "monserrat";
+}
+
+input {
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:10px;
+            box-sizing:border-box;
+            margin-bottom: 10px;
+}
+
+.tarjeta {
+            background:rgb(255, 255, 255);
+            padding:50px;
+            border-radius:30px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+            width:300px;
+            
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+h5 {
+    margin-bottom: 5px;
+    padding: 1px;
+}
+
+.boton {
+            width:100%;
+            padding: 8px;
+            background:#6c2a2f;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+}
+
+.boton2 {
+            width:100%;
+            padding: 8px;
+            background:#3a383944;
+            color:black;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            margin-top: 10px;
+}
+
+
+

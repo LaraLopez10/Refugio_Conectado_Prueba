@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/views/Estilos/styles.css">
+    <link rel="stylesheet" href="/views/Estilos/fonts.css">
+</head>
+<body>
+    
+    <div class="tarjeta">
+    <form>
+        <h2>Inicio Sesion</h2>
+        <h5>Usuario</h5>
+        <input list="usuario">
+            <datalist id="usuario">
+                <option value="Administrador">
+                <option value="Adoptante">
+                <option value="Donador">
+                <option value="Voluntariado">
+            </datalist>
+            <h5>Nombre</h5>
+                <input type="text" name="username" placeholder="escribe tu usuario" required minlength="8"> 
+            <h5>Contraseña</h5>
+                <input type="password" name="1234" placeholder="escribe contraseña" required minlength="8">
+        <a href="/views/index.html">
+            <button class="boton">Iniciar Sesion</button>
+        </a>
+    </form>
+    <a href="/views/Register.html">
+        <button class="boton2">Registrarse</button>
+    </a>
+    </div>
+
+</body>
+</html> 

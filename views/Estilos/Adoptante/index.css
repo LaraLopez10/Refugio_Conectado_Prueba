@@ -1,0 +1,114 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Montserrat",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: whitesmoke;
+    color:rgb(255, 255, 255)
+    ;
+}
+
+.navbarra{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#6c2a30;
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.menu{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+main{
+    padding:40px;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+.NombreM {
+    color: #6c2a30;
+    width: 200px;
+    height: 50px;
+    padding: 15px;
+}
+
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:#6c2a30;
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:15px;
+}
+
+
+.tabla{
+    background:#6c2a30;
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+    padding:25px;
+}
+
+.tabla h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.contenedormascotas {
+        display: flex;
+        gap: 70px;
+}
+.mascotas {
+background-color: whitesmoke;
+padding: 9px;
+border-radius: 5px;
+}
+
+.fotosmascotas {
+    width: 400px;
+    height: 250px;
+    object-fit: scale-down;
+
+}
+
+.boton {
+            width:100%;
+            padding: 8px;
+            background:#6c2a30;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+}

@@ -1,0 +1,162 @@
+body {
+    min-height: 100vh;
+    background: whitesmoke;
+    color: rgb(255, 255, 255);
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+}
+
+/* SIDEBAR */
+
+.navbarra{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #6c2a30;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 3px 0px 10px rgba(0,0,0,0.15);
+}
+
+.logo{
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu a{
+    text-decoration: none;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.menu a:hover{
+    background: #b85a53;
+    transform: translateX(5px);
+}
+
+
+.campo{
+    margin-bottom: 15px;
+}
+
+.campo label{
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+}
+
+.campo input[type="file"]{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: white;
+}
+
+.menu{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    padding:10px 15px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.titulo{
+    text-align: center;
+    color: #6c2a30;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+.formulario{
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label{
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.campo input,
+.campo textarea{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo textarea:focus{
+
+    border-color: #6c2a30;
+}
+
+.descripcion{
+    grid-column: span 2;
+}
+
+.descripcion textarea{
+    min-height: 120px;
+    resize: none;
+}
+
+.btnGuardar{
+    grid-column: span 2;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #6c2a30;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btnGuardar:hover{
+    background: #b85a53;
+    transform: translateY(-2px);
+}
+
+/* ESPACIO PARA LA SIDEBAR */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+}
