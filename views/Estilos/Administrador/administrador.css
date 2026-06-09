@@ -11,7 +11,7 @@ body{
     position: fixed;
     top: 0;
     left: 0;
-    width: 240px;
+    width: 240px;    
     height: 100vh;
     background: #6c2a30;
     padding: 25px;
@@ -77,27 +77,19 @@ body{
 
 .buscador input{
     width: 250px;
-
     padding: 12px;
-
     border: 1px solid #ccc;
     border-radius: 10px;
-
     font-size: 15px;
 }
 
 .buscador button{
     padding: 12px 20px;
-
     border: none;
-
     background: #6c2a30;
     color: white;
-
     border-radius: 10px;
-
     cursor: pointer;
-
     transition: .3s;
 }
 
@@ -108,62 +100,105 @@ body{
 
 /* TARJETAS */
 
-.contenedormascotas{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 35px;
-    margin-left: 350px;
+.contenedormascotas {
+    margin-left: 300px;
+    padding: 20px;
 }
 
-.mascotas{
-    width: 300px;
+/* el contenedor del grid */
+.mascotas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* cada tarjeta individual */
+.mascota-card {
     background: white;
+    border: 1px solid #e0e0e0;
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0,0,0,.15);
-    transition: .3s;
+    transition: transform .2s, box-shadow .2s;
 }
 
-.mascotas:hover{
-    transform: translateY(-5px);
+.mascota-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.1);
 }
 
-.fotosmascotas{
+.card-foto {
     width: 100%;
-    height: 220px;
+    height: 180px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-foto img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
 }
 
-.mascotas h3{
+.card-info {
+    padding: 14px 16px;
+}
+
+.card-info h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
     color: #333;
-    margin: 15px 0 10px;
 }
 
-.mascotas p{
+.card-info p {
+    margin: 4px 0;
+    font-size: 13px;
     color: #666;
-    padding: 0 15px;
 }
 
-.boton{
-    width: calc(100% - 30px);
+.card-info p span {
+    font-weight: 600;
+    color: #333;
+}
 
-    margin: 15px;
+.estado {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 6px;
+}
 
-    padding: 12px;
+.estado-disponible  { background: #EAF3DE; color: #3B6D11; }
+.estado-tratamiento { background: #FAEEDA; color: #854F0B; }
+.estado-adoptado    { background: #E6F1FB; color: #185FA5; }
 
-    border: none;
+.card-acciones {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 14px;
+}
 
-    background: #6c2a30;
-    color: white;
-
+.btn-editar, .btn-eliminar {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
     border-radius: 10px;
-
+    font-size: 13px;
     cursor: pointer;
-
-    transition: .3s;
+    background: white;
+    transition: background .15s;
 }
 
-.boton:hover{
-    background: #b85a53;
+.btn-editar:hover   { background: #fff3e0; color: #854F0B; }
+.btn-eliminar:hover { background: #ffebee; color: #A32D2D; }
+
+.sin-mascotas {
+    text-align: center;
+    color: #999;
+    grid-column: 1 / -1;
+    padding: 40px 0;
 }

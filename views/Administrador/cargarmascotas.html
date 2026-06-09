@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,98 +7,164 @@
     <link rel="stylesheet" href="/views/Estilos/Administrador/cargarmascotas.css">
 </head>
 <body>
-    
-        <nav class="navbarra">
-        <div class="logo">
-            Refugio Conectado
-        </div>
+
+    <nav class="navbarra">
+        <div class="logo">Refugio Conectado</div>
         <ul class="menu">
             <li><a href="/views/Administrador/Administrador.html">Inicio</a></li>
             <li><a href="/views/Administrador/cargarmascotas.html">Mascotas</a></li>
             <li><a href="/views/Administrador/solicitudes.html">Solicitudes</a></li>
-            <li><a href="#">Voluntarios</a></li>
-            <li><a href="#">Donaciones Totales</a></li>
+            <li><a href="/views/Administrador/voluntarios.html">Voluntarios</a></li>
+            <li><a href="/views/Administrador/donaciones.html">Donaciones Totales</a></li>
             <li><a href="/views/login.html">Cerrar Sesión</a></li>
         </ul>
     </nav>
 
     <div class="main-content">
-<h2 class="titulo"> Cargar Mascota</h2>
+        <h2 class="titulo">Cargar Mascota</h2>
 
-<form class="formulario">
+        <!-- FORMULARIO ALTA -->
+        <form class="formulario" onsubmit="cargarMascota(event)">
 
-    <div class="campo">
-        <label>Foto de la mascota</label>
-        <input type="file" accept="image/*">
+            <div class="campo">
+                <label>Foto de la mascota</label>
+                <input type="file" accept="image/*" id="foto">
+            </div>
+
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" placeholder="Nombre de la mascota" id="nombre" required>
+            </div>
+
+            <div class="campo">
+                <label>Tipo</label>
+                <input list="lista-tipo" id="tipo" placeholder="Seleccioná un tipo">
+                <datalist id="lista-tipo">
+                    <option value="Perro">
+                    <option value="Gato">
+                </datalist>
+            </div>
+
+            <div class="campo">
+                <label>Tamaño</label>
+                <input list="lista-tamanio" id="tamanio" placeholder="Seleccioná un tamaño">
+                <datalist id="lista-tamanio">
+                    <option value="Pequeño">
+                    <option value="Mediano">
+                    <option value="Grande">
+                </datalist>
+            </div>
+
+            <div class="campo">
+                <label>Edad Aproximada</label>
+                <input type="number" placeholder="Edad" id="edad" min="0">
+            </div>
+
+            <div class="campo">
+                <label>Nivel de Energía</label>
+                <input list="lista-energia" id="energia" placeholder="Seleccioná nivel">
+                <datalist id="lista-energia">
+                    <option value="Bajo">
+                    <option value="Medio">
+                    <option value="Alto">
+                </datalist>
+            </div>
+
+            <div class="campo">
+                <label>Estado</label>
+                <input list="lista-estado" id="estado" placeholder="Seleccioná un estado">
+                <datalist id="lista-estado">
+                    <option value="Disponible">
+                    <option value="En tratamiento">
+                    <option value="Adoptado">
+                </datalist>
+            </div>
+
+            <div class="campo descripcion">
+                <label>Descripción</label>
+                <textarea placeholder="Descripción de la mascota" id="descripcion"></textarea>
+            </div>
+
+            <button type="submit" class="btnGuardar">Guardar Mascota</button>
+
+        </form>
     </div>
 
-    <div class="campo">
-        <label>Nombre</label>
-        <input type="text" placeholder="Nombre de la mascota">
+    <!-- MODAL EDITAR -->
+    <div id="modal-editar" style="display:none;" class="modal-overlay">
+        <div class="modal-contenido">
+            <h3>Editar Mascota</h3>
+
+            <form class="formulario" onsubmit="actualizarMascota(event)">
+                <input type="hidden" id="edit-id">
+
+                <div class="campo">
+                    <label>Nueva Foto (opcional)</label>
+                    <input type="file" accept="image/*" id="edit-foto">
+                </div>
+
+                <div class="campo">
+                    <label>Nombre</label>
+                    <input type="text" id="edit-nombre" required>
+                </div>
+
+                <div class="campo">
+                    <label>Tipo</label>
+                    <input list="edit-lista-tipo" id="edit-tipo">
+                    <datalist id="edit-lista-tipo">
+                        <option value="Perro">
+                        <option value="Gato">
+                    </datalist>
+                </div>
+
+                <div class="campo">
+                    <label>Tamaño</label>
+                    <input list="edit-lista-tamanio" id="edit-tamanio">
+                    <datalist id="edit-lista-tamanio">
+                        <option value="Pequeño">
+                        <option value="Mediano">
+                        <option value="Grande">
+                    </datalist>
+                </div>
+
+                <div class="campo">
+                    <label>Edad Aproximada</label>
+                    <input type="number" id="edit-edad" min="0">
+                </div>
+
+                <div class="campo">
+                    <label>Nivel de Energía</label>
+                    <input list="edit-lista-energia" id="edit-energia">
+                    <datalist id="edit-lista-energia">
+                        <option value="Bajo">
+                        <option value="Medio">
+                        <option value="Alto">
+                    </datalist>
+                </div>
+
+                <div class="campo">
+                    <label>Estado</label>
+                    <input list="edit-lista-estado" id="edit-estado">
+                    <datalist id="edit-lista-estado">
+                        <option value="Disponible">
+                        <option value="En tratamiento">
+                        <option value="Adoptado">
+                    </datalist>
+                </div>
+
+                <div class="campo descripcion">
+                    <label>Descripción</label>
+                    <textarea id="edit-descripcion"></textarea>
+                </div>
+
+                <div class="modal-botones">
+                    <button type="submit" class="btnGuardar">Actualizar</button>
+                    <button type="button" class="btnCancelar" onclick="cerrarModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <div class="campo">
-        <label>Tipo</label>
-        <input list="tipo" placeholder="Seleccione">
-        <datalist id="tipo">
-            <option value="Perro">
-            <option value="Gato">
-            <option value="Conejo">
-            <option value="Otro">
-        </datalist>
-    </div>
-
-    <div class="campo">
-        <label>Tamaño</label>
-        <input list="tamaño" placeholder="Seleccione">
-        <datalist id="tamaño">
-            <option value="Pequeño">
-            <option value="Mediano">
-            <option value="Grande">
-        </datalist>
-    </div>
-
-    <div class="campo">
-        <label>Edad Aproximada</label>
-        <input type="number" placeholder="Edad">
-    </div>
-
-    <div class="campo">
-        <label>Nivel de Energía</label>
-        <input list="energia" placeholder="Seleccione">
-        <datalist id="energia">
-            <option value="Bajo">
-            <option value="Medio">
-            <option value="Alto">
-        </datalist>
-    </div>
-
-    <div class="campo">
-        <label>Estado</label>
-        <input list="estado" placeholder="Seleccione">
-        <datalist id="estado">
-            <option value="Disponible">
-            <option value="En tratamiento">
-            <option value="Adoptado">
-        </datalist>
-    </div>
-
-    <div class="campo descripcion">
-        <label>Descripción</label>
-        <textarea placeholder="Descripción de la mascota"></textarea>
-    </div>
-
-
-    <button type="submit" class="btnGuardar"> 
-        <a href="/views/Administrador/Administrador.html" class="btnGuardar">
-            Guardar Mascota
-        </a>
-    </button>
-
-</form>
-
-</div>
-</div>
-
+    <script src="/views/Administrador/funcionesadministrador.js"></script>
 </body>
 </html>

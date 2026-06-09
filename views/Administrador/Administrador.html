@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,77 +7,42 @@
     <link rel="stylesheet" href="/views/Estilos/Administrador/administrador.css">
 </head>
 <body>
-    
+
     <nav class="navbarra">
-        <div class="logo">
-            Refugio Conectado
-        </div>
+        <div class="logo">Refugio Conectado</div>
         <ul class="menu">
             <li><a href="">Inicio</a></li>
             <li><a href="/views/Administrador/cargarmascotas.html">Mascotas</a></li>
             <li><a href="/views/Administrador/solicitudes.html">Solicitudes</a></li>
-            <li><a href="#">Voluntarios</a></li>
-            <li><a href="#">Donaciones Totales</a></li>
+            <li><a href="/views/Administrador/voluntarios.html">Voluntarios</a></li>
+            <li><a href="/views/Administrador/donaciones.html">Donaciones Totales</a></li>
             <li><a href="/views/login.html">Cerrar Sesión</a></li>
         </ul>
     </nav>
 
-<div class="contenedor">
+    <div class="contenedor">
+        <h1 class="titulo">Mascotas</h1>
 
-    <h1 class="titulo">
-        Mascotas
-    </h1>
+        <div class="buscador">
+            <input
+                type="text"
+                id="buscarMascota"
+                placeholder="Buscar por nombre, tipo o estado"
+                onkeyup="buscarMascota()">
 
-    <div class="buscador">
-
-        <input
-            type="text"
-            id="buscarMascota"
-            placeholder="Buscar Mascota">
-
-        <button>
-            Buscar
-        </button>
-
-        <button>
-            Ver Todos
-        </button>
-
+            <button onclick="buscarMascota()">Buscar</button>
+            <button onclick="getMascotas()">Ver Todos</button>
+        </div>
     </div>
 
-</div>
+    <div class="tabla">
+        <h2>Mascotas Disponibles</h2>
 
-
-        <div class="tabla">
-
-            <h2>Mascotas Disponibles</h2>
-
-<div class="contenedormascotas">
-
-    <div id="mascotas" class="mascotas"></div>
-
-    <div class="mascotas">
-        <img class="fotosmascotas" src="/img/dog-1869167_640.webp" alt="">
-        <p class="NombreM">Nombre de la Mascota</p>
-        
+        <div class="contenedormascotas">
+            <div id="mascotas" class="mascotas"></div>
+        </div>
     </div>
 
-        <div class="mascotas">
-        <img class="fotosmascotas" src="/img/dog-1869167_640.webp" alt="">
-        <p class="NombreM">Nombre de la Mascota</p>
-        
-    </div>
-
-        <div class="mascotas">
-        <img class="fotosmascotas" src="/img/dog-1869167_640.webp" alt="">
-        <p class="NombreM">Nombre de la Mascota</p>
-        
-    </div>
-
-
-</div>
-
-
-
+    <script src="/views/Administrador/funcionesadministrador.js"></script>
 </body>
 </html>
